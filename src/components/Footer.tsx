@@ -1,37 +1,21 @@
-import styles from './Footer.module.css';
-
 const EMAIL = 'anchorforgedigital@gmail.com';
 
 export default function Footer() {
-	const year = new Date().getFullYear();
-
 	return (
-		<footer className={styles.footer} aria-label="Site footer">
-			<div className={styles.footerContainer}>
-				<div className={styles.footerTop}>
-					<div className={styles.footerBrand}>
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img className={styles.footerLogo} src="/logo.svg" alt="" width={42} height={42} />
-						<span className={styles.footerName}>Anchorforge Digital</span>
-					</div>
-
-					<nav className={styles.footerLinks} aria-label="Footer navigation">
-						<a href="/#work">Work</a>
-						<a href="/#studio">Studio</a>
-						<a href="/#services">Services</a>
-						<a href="/#pricing">Rates</a>
-						<a href={`mailto:${EMAIL}`}>Contact</a>
-						<a href="/privacy">Privacy</a>
-						<a href="/terms">Terms</a>
-					</nav>
-				</div>
-
-				<div className={styles.footerBottom}>
-					<p className={styles.footerCopy}>© {year} Anchorforge Digital</p>
-					<a className={styles.footerEmail} href={`mailto:${EMAIL}`}>
-						{EMAIL}
-					</a>
-				</div>
+		<footer className="foot">
+			<div className="container foot__base">
+				<nav className="foot__links" aria-label="Footer">
+					<a href="/#products">Products</a>
+					<a href="https://curblit.com">Curblit</a>
+					<a href="https://northboundhosting.com">Northbound Hosting</a>
+					<a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+					<a href="/privacy">Privacy</a>
+					<a href="/terms">Terms</a>
+				</nav>
+				<p className="foot__legal">
+					&copy; {new Date().getFullYear()} Anchorforge, the holding company behind Curblit,
+					Northbound Hosting and more.
+				</p>
 			</div>
 		</footer>
 	);

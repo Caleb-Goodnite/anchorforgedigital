@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
 	return (
 		<div className="legal-page">
-			<p className="kicker">Legal</p>
 			<h1>Terms of Service</h1>
 			<p className="lede">The working terms for projects with Anchorforge Digital.</p>
 
