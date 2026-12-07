@@ -1,214 +1,279 @@
 import type { Metadata } from 'next';
-import Hero from '../components/Hero';
-import Work from '../components/Work';
-import Services from '../components/Services';
-import Pricing from '../components/Pricing';
+import Image from 'next/image';
 import ContactForm from '../components/ContactForm';
-import styles from './page.module.css';
+import curblitShot from '../../public/images/products/curblit.jpg';
+import northboundShot from '../../public/images/products/northbound.jpg';
+
+const EMAIL = 'anchorforgedigital@gmail.com';
 
 export const metadata: Metadata = {
-	title: 'Affordable Small Business Websites | Anchorforge Digital',
-	description:
-		'Affordable, professional websites for small businesses. Start with a simple online presence or build something bigger with Anchorforge Digital.',
 	alternates: { canonical: '/' },
 	openGraph: {
 		type: 'website',
 		url: 'https://anchorforgedigital.com/',
-		title: 'Affordable Small Business Websites | Anchorforge Digital',
+		title: 'Anchorforge builds and runs software products',
 		description:
-			'Professional websites for small businesses that need a clear, affordable place to start online.',
-		images: [
-			{
-				url: 'https://anchorforgedigital.com/images/anchorforge-hero.webp',
-				alt: 'Warm, atmospheric Anchorforge Digital forge scene'
-			}
-		],
-		siteName: 'Anchorforge Digital',
+			'Anchorforge is a holding company that builds and runs its own software products, including Curblit and Northbound Hosting.',
+		images: [{ url: '/images/products/curblit.jpg', alt: 'The Curblit homepage' }],
+		siteName: 'Anchorforge',
 		locale: 'en_US'
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: 'Affordable Small Business Websites | Anchorforge Digital',
-		description:
-			'Professional websites for small businesses that need a clear, affordable place to start online.',
-		images: ['https://anchorforgedigital.com/images/anchorforge-hero.webp']
 	}
 };
 
-const STEPS = [
-	['01', 'Understand', 'We learn what your business does and what customers need to find.'],
-	['02', 'Shape', 'We recommend the right scope, structure, and visual direction.'],
-	['03', 'Build', 'We design and develop your site with clear communication throughout.'],
-	['04', 'Launch', 'We test, refine, and put your new digital home to work.']
-] as const;
-
-const jsonLd = {
+const organization = {
 	'@context': 'https://schema.org',
-	'@type': 'ProfessionalService',
-	name: 'Anchorforge Digital',
+	'@type': 'Organization',
+	name: 'Anchorforge',
 	url: 'https://anchorforgedigital.com/',
-	email: 'anchorforgedigital@gmail.com',
-	description: 'Affordable, professional websites and practical web systems for small businesses.',
-	areaServed: 'Worldwide',
-	priceRange: '$$',
-	serviceType: ['Small business website design', 'Custom website development', 'Web systems']
+	logo: 'https://anchorforgedigital.com/logo.svg',
+	email: EMAIL,
+	founder: { '@type': 'Person', name: 'Caleb Goodnite' },
+	subOrganization: [
+		{ '@type': 'Organization', name: 'Curblit', url: 'https://curblit.com/' },
+		{ '@type': 'Organization', name: 'Northbound Hosting', url: 'https://northboundhosting.com/' }
+	]
 };
+
+const PRODUCTS = [
+	{
+		no: '01',
+		name: 'Curblit',
+		line: 'The website builder for small businesses, with online booking and one inbox.',
+		status: 'Live',
+		live: true,
+		href: 'https://curblit.com',
+		address: 'curblit.com'
+	},
+	{
+		no: '02',
+		name: 'Northbound Hosting',
+		line: 'Game servers and cloud VMs on dedicated hardware, copied every night.',
+		status: 'Live',
+		live: true,
+		href: 'https://northboundhosting.com',
+		address: 'northboundhosting.com'
+	}
+];
 
 export default function Home() {
 	return (
 		<>
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
 			/>
 
-			<Hero />
-			<section id="starting-points" className={styles.startingPoints} aria-labelledby="starting-points-title">
-				<div className={styles.sectionContainer}>
-					<div className={styles.sectionIntro}>
-						<span className="kicker">Begin here</span>
-						<h2 id="starting-points-title">
-							A clear place to <em>start</em>.
-						</h2>
-						<p>
-							You don&rsquo;t need to know what platform, pages, or features you need. Tell us
-							what your business does, and we&rsquo;ll help shape the right first step.
+			{/* Hero: the head leads, Curblit framed beneath it as one example */}
+			<section className="hero" id="top" aria-labelledby="hero-h">
+				<div className="container hero__base">
+					<h1 id="hero-h">We build software and keep it running.</h1>
+					<div className="hero__aside">
+						<p className="lead">
+							Anchorforge is a holding company. Curblit is one of its products.
+						</p>
+						<div className="hero__actions">
+							<a className="btn btn--primary" href="#products">
+								See the products
+							</a>
+							<a className="btn" href="https://curblit.com">
+								Visit Curblit
+							</a>
+						</div>
+					</div>
+				</div>
+				<div className="container">
+					<figure
+						className="photo ticks hero__shot"
+						data-slot="hero"
+						data-kind="product"
+						data-alt="The Curblit homepage"
+					>
+						<Image
+							src={curblitShot}
+							alt="The Curblit homepage: describe your business and Curblit builds the website"
+							priority
+							sizes="(max-width: 1440px) 100vw, 1312px"
+							style={{ objectPosition: '50% 0%' }}
+						/>
+						<div className="strip" data-keep>
+							<div className="strip__in">
+								<div>
+									<span className="label">Product</span>
+									<span className="measure">Curblit</span>
+								</div>
+								<div>
+									<span className="label">Address</span>
+									<span className="measure">curblit.com</span>
+								</div>
+								<div>
+									<span className="label">Status</span>
+									<span className="measure status--live">Live</span>
+								</div>
+							</div>
+						</div>
+					</figure>
+				</div>
+			</section>
+
+			{/* The register: what Anchorforge holds */}
+			<section className="register" id="products" aria-labelledby="products-h">
+				<div className="container">
+					<div className="grid head">
+						<h2 id="products-h">What Anchorforge runs</h2>
+						<p className="lead">Each product keeps its own name, site and customers. More are on the way.</p>
+					</div>
+					<table className="ledger">
+						<caption className="visually-hidden">Anchorforge products</caption>
+						<thead>
+							<tr>
+								<th scope="col">No.</th>
+								<th scope="col">Product</th>
+								<th scope="col">What it does</th>
+								<th scope="col">Status</th>
+								<th scope="col">Address</th>
+							</tr>
+						</thead>
+						<tbody>
+							{PRODUCTS.map((p) => (
+								<tr key={p.no}>
+									<td className="measure ledger__no">{p.no}</td>
+									<th scope="row" className="ledger__name">
+										{p.name}
+									</th>
+									<td className="ledger__line">{p.line}</td>
+									<td className={`measure ${p.live ? 'status--live' : 'status--soon'}`}>
+										{p.status}
+									</td>
+									<td>
+										<a className="measure ledger__link" href={p.href}>
+											{p.address}
+										</a>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			{/* Curblit, in its own published numbers */}
+			<section className="product" id="curblit" aria-labelledby="curblit-h">
+				<div className="container">
+					<div className="grid head">
+						<h2 id="curblit-h">Curblit builds the website for you</h2>
+						<p className="lead">
+							A small business describes itself in a sentence. Curblit writes the site, takes the
+							bookings and keeps every message in one inbox.
 						</p>
 					</div>
-					<div className={styles.pathGrid}>
-						<article className={`${styles.pathCard} glass-medium`}>
-							<span className={styles.pathNumber}>01 / Start small</span>
-							<h3>A polished first presence</h3>
-							<p>
-								Everything customers need to find, trust, and contact you: services, hours,
-								location, and a site that works beautifully on mobile.
-							</p>
-							<strong>From $200</strong>
-							<a className="text-link" href="#pricing">
-								See what&rsquo;s included <span aria-hidden="true">↓</span>
+					<dl className="figs">
+						<div>
+							<dt>Lowest SEO audit score on any page of its live example</dt>
+							<dd className="measure">
+								97<small>/100</small>
+							</dd>
+						</div>
+						<div>
+							<dt>JavaScript per page, compressed</dt>
+							<dd className="measure">
+								21<small>KB</small>
+							</dd>
+						</div>
+						<div>
+							<dt>Pages built from one sentence</dt>
+							<dd className="measure">
+								5<small>pages</small>
+							</dd>
+						</div>
+					</dl>
+					<div className="product__foot">
+						<p className="product__source">
+							Curblit&rsquo;s own figures, published on curblit.com.
+						</p>
+						<div className="hero__actions">
+							<a className="btn btn--primary" href="https://curblit.com">
+								Visit curblit.com
 							</a>
-						</article>
-						<article className={`${styles.pathCard} ${styles.pathCardFeatured} glass-heavy`}>
-							<span className={styles.pathNumber}>02 / Build bigger</span>
-							<h3>A web presence built to grow</h3>
-							<p>
-								Multiple pages, custom interactions, forms, payments, email workflows, and the
-								systems that make your business easier to run.
-							</p>
-							<strong>Custom scope</strong>
-							<a className="text-link" href="#services">
-								Explore capabilities <span aria-hidden="true">↓</span>
+							<a className="btn" href="https://curblit.com/guides">
+								Curblit guides
 							</a>
-						</article>
+						</div>
 					</div>
 				</div>
 			</section>
-			<Work />
-			<Services />
-			<section className={styles.process} aria-labelledby="process-title">
-				<div className={styles.sectionContainer}>
-					<div className={`${styles.sectionIntro} ${styles.processHeading}`}>
-						<span className="kicker">The process</span>
-						<h2 id="process-title">
-							From &ldquo;where do I start?&rdquo; to <em>launched</em>.
-						</h2>
+
+			{/* Northbound: the capture beside ruled rows */}
+			<section className="product" id="northbound" aria-labelledby="northbound-h">
+				<div className="container">
+					<div className="grid head">
+						<h2 id="northbound-h">Northbound Hosting</h2>
+						<p className="lead">Game servers and cloud VMs for people who host their own.</p>
 					</div>
-					<div className={styles.processGrid}>
-						{STEPS.map(([num, title, text]) => (
-							<article key={num}>
-								<span>{num}</span>
-								<h3>{title}</h3>
-								<p>{text}</p>
-							</article>
-						))}
-					</div>
-				</div>
-			</section>
-			<section className={styles.resources} aria-labelledby="resources-title">
-				<div className={`${styles.sectionContainer} ${styles.resourceLayout}`}>
-					<div className={styles.sectionIntro}>
-						<span className="kicker">Small Business Web Guide</span>
-						<h2 id="resources-title">
-							Useful answers before you <em>build</em>.
-						</h2>
-					</div>
-					<div className={styles.resourceList}>
-						<article className={styles.guideAnswer}>
-							<h3>Do I need a website for my small business?</h3>
-							<p>
-								If customers search for your business, a website gives them one reliable place to
-								understand what you do and take the next step. Social profiles and directory
-								listings are useful, but they are rented spaces: layouts change, information gets
-								buried, and not everyone uses the same platform. A simple website can bring
-								together your services, hours, location, contact options, photos, and answers to
-								the questions people ask before they call.
-							</p>
-							<p>
-								You may not need a large site. For many new salons, contractors, shops, and
-								independent professionals, one focused page is enough to look established and
-								make the business easy to find. The right first site should match where your
-								business is now, not force you into a large monthly tool or a complicated system
-								you will not use.
-							</p>
-							<p>
-								It also gives you an asset you control: a stable address you can put on a sign,
-								business card, invoice, email signature, and Google Business Profile. If your
-								business changes, the site can change with it without rebuilding your whole
-								online presence.
-							</p>
-						</article>
-						<article className={styles.guideAnswer}>
-							<h3>What should go on my first business website?</h3>
-							<p>
-								Start with the information a customer needs to decide whether to contact you.
-								Explain what you offer in plain language, who you serve, where you work, and how
-								someone can reach you. Include current hours, service areas, pricing guidance
-								when useful, an address or map link, and one obvious action such as call, email,
-								book, or request a quote. A short introduction and a few real photos can also do
-								more for trust than a long list of features.
-							</p>
-							<p>
-								Your first website does not need to answer every possible question or launch
-								with ten pages. It should be accurate, quick to load, easy to use on a phone, and
-								structured so search engines understand your business. From there, you can add
-								service pages, FAQs, booking, payments, or other tools when a real business need
-								appears.
-							</p>
-							<p>
-								Before building, gather your logo, business description, service list, hours,
-								contact details, photos, service area, and any links customers should use. Clear
-								source material makes the build faster and helps the finished site sound like
-								your business.
-							</p>
-						</article>
-						<article className={styles.guideAnswer}>
-							<h3>How does a new website start showing up in Google?</h3>
-							<p>
-								Google first needs to discover and index your site. A clear page title, useful
-								headings, descriptive copy, fast mobile experience, sitemap, and Search Console
-								submission help it understand what the site is about. For local businesses,
-								consistent business details and a complete Google Business Profile are just as
-								important as the website itself.
-							</p>
-							<p>
-								Ranking takes time and depends on competition, relevance, location, and trust. A
-								new site is unlikely to rank immediately for broad terms like &ldquo;website&rdquo;
-								or &ldquo;contractor.&rdquo; It has a better starting chance with specific
-								searches that match the business, such as a service and city. Publishing genuinely
-								useful answers, earning relevant local mentions, and keeping business information
-								current gives search engines more reasons to show it over time.
-							</p>
-							<p>
-								There is no honest shortcut or guaranteed position. The goal is to make each page
-								the clearest, most useful answer for a real customer search, then measure
-								impressions and clicks in Search Console and improve from there. SEO is an
-								ongoing process, not a switch that gets flipped at launch.
-							</p>
-						</article>
+					<div className="grid split">
+						<figure
+							className="photo ticks split__shot"
+							data-slot="northbound"
+							data-kind="product"
+							data-alt="The Northbound Hosting homepage"
+						>
+							<Image
+								src={northboundShot}
+								alt="The Northbound Hosting homepage: game servers and cloud VMs, with last night's backups listed"
+								sizes="(max-width: 60rem) 100vw, 50vw"
+							/>
+						</figure>
+						<div className="split__text">
+							<dl className="rows">
+								<div>
+									<dt>Dedicated hardware</dt>
+									<dd>Servers run on Northbound&rsquo;s own machines.</dd>
+								</div>
+								<div>
+									<dt>Copied every night</dt>
+									<dd>Each server is backed up to a second machine after it is snapshotted.</dd>
+								</div>
+								<div>
+									<dt>Checked before it counts</dt>
+									<dd>Every copy is verified with SHA-256; a damaged one is discarded.</dd>
+								</div>
+							</dl>
+							<a className="btn" href="https://northboundhosting.com">
+								Visit northboundhosting.com
+							</a>
+						</div>
 					</div>
 				</div>
 			</section>
-			<Pricing />
+
+			{/* Then, now, next: the company's sequence, drawn on one axis */}
+			<section className="story" id="story" aria-labelledby="story-h">
+				<div className="container">
+					<div className="grid head">
+						<h2 id="story-h">From studio to holding company</h2>
+						<p className="lead">
+							Anchorforge no longer takes client website projects. Curblit does that job now.
+						</p>
+					</div>
+					<ol className="axis">
+						<li className="axis__step axis__step--then">
+							<span className="label">Then</span>
+							<span className="axis__name">A studio</span>
+							<span className="axis__line">Websites built by hand for local businesses.</span>
+						</li>
+						<li className="axis__step axis__step--now">
+							<span className="label">Now</span>
+							<span className="axis__name">Curblit and Northbound</span>
+							<span className="axis__line">Products of its own, live and running.</span>
+						</li>
+						<li className="axis__step axis__step--next">
+							<span className="label">Next</span>
+							<span className="axis__name">More products</span>
+							<span className="axis__line">Each new one under its own name.</span>
+						</li>
+					</ol>
+				</div>
+			</section>
+
 			<ContactForm />
 		</>
 	);

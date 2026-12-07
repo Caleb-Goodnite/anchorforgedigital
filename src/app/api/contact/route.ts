@@ -1,14 +1,8 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { TOPICS } from '../../../lib/topics';
 
-const PROJECT_TYPES = new Set([
-	'Standard — $200',
-	'Standard Plus — $275',
-	'Pro — $450+',
-	'Pro Plus — $650+',
-	'Max — $950+',
-	'Max Plus — Custom'
-]);
+const TOPIC_SET = new Set<string>(TOPICS);
 
 function clean(value: unknown, maxLength: number): string {
 	return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
@@ -33,7 +27,7 @@ export async function POST(request: Request) {
 
 	const name = clean(payload?.name, 100);
 	const senderEmail = clean(payload?.email, 254);
-	const projectType = clean(payload?.projectType, 80);
+	const topic = clean(payload?.topic, 80);
 	const message = clean(payload?.message, 5000);
 
 	// Honeypot field for basic bot protection. Bots receive the same response as a valid request.
@@ -41,7 +35,7 @@ export async function POST(request: Request) {
 		return NextResponse.json({ success: true });
 	}
 
-	if (!name || !isValidEmail(senderEmail) || !PROJECT_TYPES.has(projectType) || !message) {
+	if (!name || !isValidEmail(senderEmail) || !TOPIC_SET.has(topic) || !message) {
 		return NextResponse.json(
 			{ error: 'Please complete every field with valid information.' },
 			{ status: 400 }
@@ -65,11 +59,11 @@ export async function POST(request: Request) {
 			from: process.env.MAIL_FROM || gmailUser || recipient,
 			to: recipient,
 			replyTo: senderEmail,
-			subject: `New Anchorforge project inquiry — ${projectType}`,
+			subject: `Anchorforge message: ${topic}`,
 			text: [
 				`Name: ${name}`,
 				`Email: ${senderEmail}`,
-				`Project type: ${projectType}`,
+				`Topic: ${topic}`,
 				'',
 				message
 			].join('\n')

@@ -1,14 +1,15 @@
 # Anchorforge Digital
 
-Marketing site for Anchorforge Digital — affordable small business websites.
+Site for Anchorforge, the holding company behind Curblit and Northbound Hosting.
 Built with Next.js (App Router, TypeScript) and deployed on Vercel.
 
 ## Stack
 
 - Next.js 15 + React 19, TypeScript
-- Self-hosted fonts via `next/font` (Playfair Display, Space Grotesk, JetBrains Mono)
+- Self-hosted fonts via `next/font` (Switzer in `src/fonts`, Geist Mono)
+- Design: Hallmark's Rim theme (tokens at the top of `src/app/globals.css`)
 - Nodemailer contact form (Gmail SMTP), see `.env.example`
-- Plain CSS Modules + a global design-token stylesheet
+- One global stylesheet, `src/app/globals.css`
 
 ## Develop
 

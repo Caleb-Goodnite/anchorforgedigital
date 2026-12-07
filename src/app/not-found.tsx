@@ -1,25 +1,15 @@
-import Link from 'next/link';
-
 export default function NotFound() {
 	return (
-		<section className="notfound" aria-labelledby="notfound-title">
-			<div className="notfound-inner">
-				{/* eslint-disable-next-line @next/next/no-img-element */}
-				<img src="/logo.svg" alt="" width={64} height={64} className="notfound-logo" />
-				<p className="kicker">404 — Page not found</p>
-				<h1 id="notfound-title">
-					This page got <em>lost in the forge</em>.
-				</h1>
-				<p className="notfound-lede">
-					The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.
-				</p>
-				<div className="notfound-actions">
-					<Link className="btn-primary" href="/">
-						Back to Anchorforge Digital
-						<span aria-hidden="true">↗</span>
-					</Link>
-					<a className="text-link" href="/#contact">
-						Contact us <span aria-hidden="true">↓</span>
+		<section className="notfound" aria-labelledby="notfound-h">
+			<div className="container">
+				<h1 id="notfound-h">This page is not here.</h1>
+				<p className="lead">It may have moved when Anchorforge became a holding company.</p>
+				<div className="hero__actions">
+					<a className="btn btn--primary" href="/">
+						Back to Anchorforge
+					</a>
+					<a className="btn" href="https://curblit.com">
+						Visit Curblit
 					</a>
 				</div>
 			</div>

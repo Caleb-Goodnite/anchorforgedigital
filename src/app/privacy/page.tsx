@@ -9,15 +9,14 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
 	return (
 		<div className="legal-page">
-			<p className="kicker">Legal</p>
 			<h1>Privacy Policy</h1>
 			<p className="lede">How Anchorforge Digital handles information shared through this website.</p>
 
 			<section>
 				<h2>Information you provide</h2>
 				<p>
-					When you contact Anchorforge Digital by email or through the project form, you may
-					provide your name, email address, project details, and any other information you choose
+					When you contact Anchorforge Digital by email or through the contact form, you may
+					provide your name, email address, message, and any other information you choose
 					to include. We use that information to respond to your inquiry and discuss or deliver
 					requested services.
 				</p>
@@ -26,7 +25,7 @@ export default function PrivacyPage() {
 				<h2>Contact form email</h2>
 				<p>
 					The contact form sends the information you submit through our transactional email
-					provider over SMTP. Your name, email address, selected project type, and message are
+					provider over SMTP. Your name, email address, selected topic, and message are
 					sent to Anchorforge Digital so we can respond. We retain correspondence only as long as
 					reasonably needed for communication, project planning, delivery, and business records.
 				</p>
